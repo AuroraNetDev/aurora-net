@@ -20,4 +20,8 @@ Official web portal for **Aurora AI Companion (`v1.0.0 Beta`)** — a 100% offli
 - **MCPEDL:** *(próximamente)*
 - **Modrinth:** *(próximamente)*
 
+## Oficial website
+
+https://auroranetdev.github.io/aurora-net/
+
 *Not affiliated with Mojang Studios.*
