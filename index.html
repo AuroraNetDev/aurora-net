@@ -414,6 +414,219 @@
       font-size: 0.94rem;
     }
 
+    /* Video & Screenshot Gallery */
+    .video-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .video-frame {
+      background: #05070b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #05070b;
+    }
+
+    .video-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .video-meta h3 {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .video-meta p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      transition: border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .gallery-thumb {
+      background: #05070b;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .gallery-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 8;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .gallery-caption {
+      width: 100%;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .gallery-caption .zoom-hint {
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 250;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+      animation: fadeInLightbox 0.2s ease forwards;
+    }
+
+    @keyframes fadeInLightbox {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 1080px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--cyan);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-caption {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .lightbox-counter {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      background: #05070b;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(9, 11, 16, 0.78);
+      color: #f8fafc;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.45rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--cyan);
+      color: #041019;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+
+    /* Features & Shortcuts */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -593,6 +806,11 @@
       .nav-link {
         display: none;
       }
+      .lightbox-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 1.2rem;
+      }
     }
   </style>
 </head>
@@ -606,6 +824,7 @@
       </a>
 
       <div class="nav-actions">
+        <a href="#galeria" class="nav-link" data-i18n="nav_gallery">Galería</a>
         <a href="#funciones" class="nav-link" data-i18n="nav_features">Funciones</a>
         <a href="#atajos" class="nav-link" data-i18n="nav_howto">Cómo abrirla</a>
 
@@ -615,7 +834,7 @@
           <span data-i18n="nav_news">News</span>
         </button>
 
-        <!-- Botón GitHub (REEMPLAZÁ EL HREF CON TU PERFIL O REPO DE GITHUB) -->
+        <!-- Botón GitHub -->
         <a href="https://github.com/auroranetdev" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
@@ -723,6 +942,89 @@
       </aside>
     </div>
 
+    <!-- Galería y Video -->
+    <section id="galeria" class="content-sec">
+      <div class="sec-head">
+        <h2 data-i18n="gal_title">Video y capturas en el juego</h2>
+        <p data-i18n="gal_sub">Tocá cualquier imagen para verla ampliada.</p>
+      </div>
+
+      <div class="video-card">
+        <div class="video-frame">
+          <video controls preload="metadata" poster="img/menu.jpg" playsinline>
+            <source src="video/demo.mp4" type="video/mp4" />
+            <span data-i18n="video_fallback">Tu navegador no soporta la reproducción de video HTML5.</span>
+          </video>
+        </div>
+        <div class="video-meta">
+          <h3 data-i18n="video_title">Demo en juego (32 segundos)</h3>
+          <p data-i18n="video_desc">Recorrido rápido por el menú, palabras clave, respuesta de diamantes, radar, coordenadas, calculadora del Nether e inspector.</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <button type="button" class="gallery-card" onclick="abrirLightbox(0)">
+          <div class="gallery-thumb">
+            <img src="img/menu.jpg" alt="Menú principal" loading="lazy" />
+          </div>
+          <div class="gallery-caption">
+            <span data-i18n="shot_menu">Menú principal</span>
+            <span class="zoom-hint" data-i18n="shot_zoom">Ampliar</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card" onclick="abrirLightbox(1)">
+          <div class="gallery-thumb">
+            <img src="img/respuesta.jpg" alt="Respuesta de Aurora" loading="lazy" />
+          </div>
+          <div class="gallery-caption">
+            <span data-i18n="shot_chat">Respuesta de Aurora</span>
+            <span class="zoom-hint" data-i18n="shot_zoom">Ampliar</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card" onclick="abrirLightbox(2)">
+          <div class="gallery-thumb">
+            <img src="img/radar.jpg" alt="Radar (32 bloques)" loading="lazy" />
+          </div>
+          <div class="gallery-caption">
+            <span data-i18n="shot_radar">Radar (32 bloques)</span>
+            <span class="zoom-hint" data-i18n="shot_zoom">Ampliar</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card" onclick="abrirLightbox(3)">
+          <div class="gallery-thumb">
+            <img src="img/coordenadas.jpg" alt="Mis Coordenadas" loading="lazy" />
+          </div>
+          <div class="gallery-caption">
+            <span data-i18n="shot_coords">Mis Coordenadas</span>
+            <span class="zoom-hint" data-i18n="shot_zoom">Ampliar</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card" onclick="abrirLightbox(4)">
+          <div class="gallery-thumb">
+            <img src="img/nether.jpg" alt="Calculadora Nether" loading="lazy" />
+          </div>
+          <div class="gallery-caption">
+            <span data-i18n="shot_nether">Calculadora Nether</span>
+            <span class="zoom-hint" data-i18n="shot_zoom">Ampliar</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card" onclick="abrirLightbox(5)">
+          <div class="gallery-thumb">
+            <img src="img/inspector.jpg" alt="Inspector de Equipo" loading="lazy" />
+          </div>
+          <div class="gallery-caption">
+            <span data-i18n="shot_gear">Inspector de Equipo</span>
+            <span class="zoom-hint" data-i18n="shot_zoom">Ampliar</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
     <!-- Funciones -->
     <section id="funciones" class="content-sec">
       <div class="sec-head">
@@ -796,6 +1098,24 @@
     </div>
   </footer>
 
+  <!-- Lightbox de Capturas -->
+  <div id="lightboxModal" class="lightbox-backdrop" onclick="cerrarLightboxFondo(event)">
+    <div class="lightbox-content">
+      <div class="lightbox-top">
+        <div>
+          <span id="lightboxCaption" class="lightbox-caption"></span>
+          <span id="lightboxCounter" class="lightbox-counter"></span>
+        </div>
+        <button class="icon-btn" type="button" onclick="cerrarLightbox()" title="Cerrar">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav lightbox-prev" type="button" onclick="navegarLightbox(-1)" aria-label="Anterior">‹</button>
+        <img id="lightboxImg" src="" alt="" />
+        <button class="lightbox-nav lightbox-next" type="button" onclick="navegarLightbox(1)" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de News / Actualizaciones -->
   <div id="newsModal" class="modal-backdrop" onclick="cerrarNewsFondo(event)">
     <div class="modal-card">
@@ -837,6 +1157,7 @@
   <script>
     const textos = {
       es: {
+        nav_gallery: "Galería",
         nav_features: "Funciones",
         nav_howto: "Cómo abrirla",
         nav_news: "News",
@@ -858,6 +1179,18 @@
         dl_modrinth_title: "Descargar en Modrinth",
         dl_modrinth_sub: "Espejo alternativo rápido y seguro",
         dl_file_label: "Paquete incluido (Behavior + Resource Pack):",
+        gal_title: "Video y capturas en el juego",
+        gal_sub: "Tocá cualquier imagen para verla ampliada.",
+        video_title: "Demo en juego (32 segundos)",
+        video_desc: "Recorrido rápido por el menú, palabras clave, respuesta de diamantes, radar, coordenadas, calculadora del Nether e inspector.",
+        video_fallback: "Tu navegador no soporta la reproducción de video HTML5.",
+        shot_zoom: "Ampliar",
+        shot_menu: "Menú principal",
+        shot_chat: "Respuesta de Aurora",
+        shot_radar: "Radar (32 bloques)",
+        shot_coords: "Mis Coordenadas",
+        shot_nether: "Calculadora Nether",
+        shot_gear: "Inspector de Equipo",
         feat_title: "6 herramientas integradas en el menú",
         feat_sub: "Todo accesible desde una interfaz cómoda en pantalla completa.",
         f1_t: "Chat con Aurora",
@@ -894,6 +1227,7 @@
         news_next_desc: "Estamos preparando la versión oficial v1.0.0 con selector de idioma dentro del juego (Español / Inglés) y conexión opcional con IA en la nube para servidores dedicados."
       },
       en: {
+        nav_gallery: "Gallery",
         nav_features: "Features",
         nav_howto: "How to Open",
         nav_news: "News",
@@ -915,6 +1249,18 @@
         dl_modrinth_title: "Download on Modrinth",
         dl_modrinth_sub: "Fast and safe alternative mirror",
         dl_file_label: "Included package (Behavior + Resource Pack):",
+        gal_title: "In-game video & screenshots",
+        gal_sub: "Click any screenshot to view it full size.",
+        video_title: "In-game demo (32 seconds)",
+        video_desc: "Quick walkthrough of the menu, keywords, diamond answer, radar, waypoints, Nether calculator, and gear inspector.",
+        video_fallback: "Your browser does not support HTML5 video playback.",
+        shot_zoom: "Expand",
+        shot_menu: "Main Menu",
+        shot_chat: "Aurora's Answer",
+        shot_radar: "Radar (32 blocks)",
+        shot_coords: "My Waypoints",
+        shot_nether: "Nether Calculator",
+        shot_gear: "Equipment Inspector",
         feat_title: "6 tools built into one menu",
         feat_sub: "Everything accessible from a clean, full-width interface.",
         f1_t: "Chat with Aurora",
@@ -951,6 +1297,7 @@
         news_next_desc: "We are working on the official v1.0.0 release featuring an in-game language switcher (Spanish / English) and optional cloud AI support for dedicated servers."
       },
       pt: {
+        nav_gallery: "Galeria",
         nav_features: "Recursos",
         nav_howto: "Como abrir",
         nav_news: "News",
@@ -972,6 +1319,18 @@
         dl_modrinth_title: "Baixar no Modrinth",
         dl_modrinth_sub: "Espelho alternativo rápido e seguro",
         dl_file_label: "Pacote incluído (Behavior + Resource Pack):",
+        gal_title: "Vídeo e capturas no jogo",
+        gal_sub: "Clique em qualquer imagem para ampliar.",
+        video_title: "Demo no jogo (32 segundos)",
+        video_desc: "Tour rápido pelo menu, palavras-chave, resposta de diamantes, radar, coordenadas, calculadora do Nether e inspetor.",
+        video_fallback: "Seu navegador não suporta vídeo HTML5.",
+        shot_zoom: "Ampliar",
+        shot_menu: "Menu principal",
+        shot_chat: "Resposta da Aurora",
+        shot_radar: "Radar (32 blocos)",
+        shot_coords: "Minhas Coordenadas",
+        shot_nether: "Calculadora Nether",
+        shot_gear: "Inspetor de Equipamento",
         feat_title: "6 ferramentas integradas no menu",
         feat_sub: "Tudo acessível em uma interface confortável em tela cheia.",
         f1_t: "Chat com Aurora",
@@ -1009,6 +1368,16 @@
       }
     };
 
+    const galeriaItems = [
+      { src: "img/menu.jpg", clave: "shot_menu" },
+      { src: "img/respuesta.jpg", clave: "shot_chat" },
+      { src: "img/radar.jpg", clave: "shot_radar" },
+      { src: "img/coordenadas.jpg", clave: "shot_coords" },
+      { src: "img/nether.jpg", clave: "shot_nether" },
+      { src: "img/inspector.jpg", clave: "shot_gear" }
+    ];
+    let lightboxIndice = -1;
+
     const ordenIdiomas = ["es", "en", "pt"];
     let idiomaActual = localStorage.getItem("aurora_lang") || "es";
 
@@ -1023,6 +1392,15 @@
         const clave = el.getAttribute("data-i18n");
         if (dic[clave]) el.textContent = dic[clave];
       });
+
+      document.querySelectorAll(".gallery-card img").forEach((img, idx) => {
+        const item = galeriaItems[idx];
+        if (item && dic[item.clave]) img.alt = dic[item.clave];
+      });
+
+      if (lightboxIndice >= 0) {
+        actualizarLightbox();
+      }
     }
 
     function cambiarIdioma() {
@@ -1042,6 +1420,41 @@
 
     function cambiarTema() {
       aplicarTema(temaActual === "dark" ? "light" : "dark");
+    }
+
+    // Lightbox de capturas
+    function actualizarLightbox() {
+      const item = galeriaItems[lightboxIndice];
+      const dic = textos[idiomaActual];
+      const img = document.getElementById("lightboxImg");
+      const caption = document.getElementById("lightboxCaption");
+      const counter = document.getElementById("lightboxCounter");
+
+      img.src = item.src;
+      img.alt = dic[item.clave];
+      caption.textContent = dic[item.clave];
+      counter.textContent = `${lightboxIndice + 1} / ${galeriaItems.length}`;
+    }
+
+    function abrirLightbox(indice) {
+      lightboxIndice = indice;
+      actualizarLightbox();
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function cerrarLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+      lightboxIndice = -1;
+    }
+
+    function cerrarLightboxFondo(e) {
+      if (e.target.id === "lightboxModal") cerrarLightbox();
+    }
+
+    function navegarLightbox(paso) {
+      if (lightboxIndice < 0) return;
+      lightboxIndice = (lightboxIndice + paso + galeriaItems.length) % galeriaItems.length;
+      actualizarLightbox();
     }
 
     // Animación FLIP (botón viaja al centro y se expande) + Máquina de escribir
@@ -1127,20 +1540,17 @@
       animandoNews = true;
       ultimoBotonNews = botonOrigen || null;
 
-      // 1. First: posición del botón antes de desprenderse
       let btnRect = null;
       if (ultimoBotonNews) {
         btnRect = ultimoBotonNews.getBoundingClientRect();
         ultimoBotonNews.style.opacity = "0.18";
       }
 
-      // 2. Last: mostrar modal invisible para medir su caja final en el centro
       modal.style.display = "flex";
       modal.style.opacity = "0";
       card.style.transform = "none";
       const cardRect = card.getBoundingClientRect();
 
-      // Ocultar contenido interior hasta que termine de expandirse
       const topBar = modal.querySelector(".modal-top");
       const items = Array.from(modal.querySelectorAll(".news-item"));
       topBar.style.opacity = "0";
@@ -1148,7 +1558,6 @@
         item.style.opacity = "0";
       });
 
-      // 3. Invert: calcular desplazamiento y escala desde el botón al centro
       let deltaX = 0;
       let deltaY = 40;
       let scaleX = 0.85;
@@ -1163,7 +1572,6 @@
 
       card.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
 
-      // 4. Play: volar al centro y expandirse
       const duracion = 520;
       let inicio = null;
 
@@ -1252,7 +1660,20 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") cerrarNews();
+      const lightbox = document.getElementById("lightboxModal");
+      const lightboxAbierto = lightbox && lightbox.classList.contains("open");
+
+      if (e.key === "Escape") {
+        if (lightboxAbierto) {
+          cerrarLightbox();
+        } else {
+          cerrarNews();
+        }
+      } else if (lightboxAbierto && e.key === "ArrowRight") {
+        navegarLightbox(1);
+      } else if (lightboxAbierto && e.key === "ArrowLeft") {
+        navegarLightbox(-1);
+      }
     });
 
     function copiar(texto) {
