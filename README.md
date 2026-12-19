@@ -18,7 +18,6 @@ Official web portal for **Aurora AI Companion (`v1.0.0 Beta`)** — a 100% offli
 ## Downloads
 - **CurseForge:** *(próximamente)*
 - **MCPEDL:** *(próximamente)*
-- **Modrinth:** *(próximamente)*
 
 ## Oficial website
 
